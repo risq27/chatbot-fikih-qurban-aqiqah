@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Flipbook Fikih - Qurban dan Aqiqah</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f7;
+      color: #1f2937;
+    }
+    header {
+      min-height: 64px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #145b45;
+      color: white;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 4px 0 0; font-size: 12px; opacity: .85; }
+    .status {
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 6px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    main {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .book-frame {
+      width: 100%;
+      height: calc(100vh - 112px);
+      min-height: 520px;
+      border: 0;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    }
+    .chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: #145b45;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,.22);
+    }
+    .chat-panel {
+      display: none;
+      position: fixed;
+      right: 24px;
+      bottom: 88px;
+      z-index: 30;
+      width: min(360px, calc(100vw - 32px));
+      height: 470px;
+      max-height: calc(100vh - 120px);
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.22);
+      flex-direction: column;
+    }
+    .chat-panel.open { display: flex; }
+    .chat-header {
+      background: #145b45;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header strong { display: block; }
+    .chat-header small { opacity: .85; }
+    .close-chat {
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      background: #f8faf9;
+    }
+    .message {
+      max-width: 90%;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .bot { background: #e5efe9; }
+    .user {
+      margin-left: auto;
+      background: #dceafe;
+    }
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+    .chat-form button {
+      border: 0;
+      border-radius: 9px;
+      padding: 0 14px;
+      background: #145b45;
+      color: white;
+      cursor: pointer;
+    }
+    .note {
+      margin: 12px 2px 0;
+      color: #6b7280;
+      font-size: 12px;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      header { padding: 12px 14px; }
+      header h1 { font-size: 15px; }
+      .status { font-size: 10px; }
+      main { padding: 8px; }
+      .book-frame {
+        height: calc(100vh - 88px);
+        min-height: 420px;
+        border-radius: 8px;
+      }
+      .chat-launcher { right: 16px; bottom: 16px; }
+      .chat-panel { right: 16px; bottom: 78px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AI Flipbook Fikih</h1>
+      <p>Materi Qurban dan Aqiqah · Kelas X</p>
+    </div>
+    <span class="status">Integrasi AI aktif</span>
+  </header>
+
+  <main>
+    <iframe
+      class="book-frame"
+      src="https://heyzine.com/flip-book/3258e85fb4.html"
+      title="Flipbook Fikih Qurban dan Aqiqah"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+    <p class="note">Buku digital ditampilkan melalui Heyzine. Gunakan tombol Asisten AI untuk membuka panel percakapan.</p>
+  </main>
+
+  <button class="chat-launcher" id="openChat" type="button">💬 Tanya AI</button>
+
+  <section class="chat-panel" id="chatPanel" aria-label="Panel Asisten AI">
+    <div class="chat-header">
+      <div>
+        <strong>Asisten Pembelajaran AI</strong>
+        <small>Fikih · Qurban dan Aqiqah</small>
+      </div>
+      <button class="close-chat" id="closeChat" type="button" aria-label="Tutup">×</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="message bot">
+        Assalamu'alaikum! Selamat datang di Asisten Pembelajaran Fikih.
+        Saya siap membantu kamu memahami materi Qurban dan Aqiqah. Silakan ajukan pertanyaan berdasarkan materi flipbook ini.
+      </div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" required>
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+
+  <script>
+    
+const chatPanel = document.getElementById("chatPanel");
+const chatMessages = document.getElementById("chatMessages");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const sendButton = chatForm.querySelector("button");
+
+document.getElementById("openChat").addEventListener("click", () => {
+  chatPanel.classList.add("open");
+  chatInput.focus();
+});
+
+document.getElementById("closeChat").addEventListener("click", () => {
+  chatPanel.classList.remove("open");
+});
+
+chatForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  addMessage(question, "user");
+  chatInput.value = "";
+
+  sendButton.disabled = true;
+  sendButton.textContent = "...";
+
+  const loading = addMessage("Sedang mencari jawaban dalam materi PDF...", "bot");
+
+  try {
+    const response = await fetch("http://localhost:3000/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ question })
+    });
+
+    const data = await response.json();
+
+    loading.textContent = response.ok
+      ? data.answer
+      : (data.error || "Terjadi kesalahan saat mencari jawaban.");
+
+  } catch (error) {
+    loading.textContent =
+      "Tidak dapat terhubung ke server. Pastikan server chatbot sedang berjalan.";
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Kirim";
+    chatInput.focus();
+  }
+});
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+
+  chatMessages.appendChild(message);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  return message;
+}
+  </script>
+</body>
+</html>
